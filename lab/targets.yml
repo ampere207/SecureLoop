@@ -1,0 +1,9 @@
+juice-shop:
+  upstream: https://github.com/juice-shop/juice-shop
+  tag: v20.4.0
+  commit: 266448aba68cd8ba5915f526a128da4fa7bc3f9f
+  url: http://127.0.0.1:3000
+crapi:
+  upstream: https://github.com/OWASP/crAPI
+  commit: 700f03d12a392d9e408260b4beae72ed02a4a1a4
+  url: http://127.0.0.1:8888
