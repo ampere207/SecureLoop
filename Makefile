@@ -1,4 +1,4 @@
-CRAPI_DIR ?= $(HOME)/security-home-lab/crapi/crAPI-main
+CRAPI_DIR ?= $(HOME)/secureloop-targets/crAPI
 juice = docker compose -p secureloop-juice -f lab/juice-shop/compose.yml
 crapi = docker compose -p secureloop-crapi -f "$(CRAPI_DIR)/deploy/docker/docker-compose.yml" -f lab/crapi/compose.override.yml
 
@@ -18,3 +18,16 @@ crapi:
 shutdown:
 	$(juice) down
 	$(crapi) down
+
+.PHONY: check-tools trivy-db
+check-tools:
+	bash scripts/check-tools.sh
+
+# Use anonymous access for the public DB without changing Desktop credentials.
+trivy-db:
+	@set -e; config=$$(mktemp -d); trap 'rmdir "$$config"' EXIT; \
+	DOCKER_CONFIG="$$config" trivy image --download-db-only --timeout 20m
+
+.PHONY: check-sources
+check-sources:
+	python3 scripts/check-sources.py

@@ -6,9 +6,11 @@ A local Application Security and DevSecOps lab for tracing findings from assessm
 
 ## Run locally
 
-Use Docker Desktop with Linux containers, Docker Compose supporting `!override` (2.24.4+), Git and Make. Prepare [crAPI](lab/crapi/README.md) first. [Juice Shop](lab/juice-shop/README.md) runs independently.
+Use Docker Desktop with Linux containers, Docker Compose supporting `!override` (2.24.4+), Git and Make. Follow the [source and native scanner setup](docs/setup.md) first. [Juice Shop](lab/juice-shop/README.md) runs independently.
 
 ```sh
+make check-sources # verify clean source trees against both pins
+make check-tools # test scanners on temporary fixtures
 make setup       # validate Docker and both Compose configurations
 make juice-shop  # http://127.0.0.1:3000
 make shutdown    # retain database volumes
