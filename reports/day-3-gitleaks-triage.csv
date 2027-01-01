@@ -1,0 +1,243 @@
+id,application,history_report_row,rule,file,line,commit_prefix,path_at_pinned_head,classification,disposition,rationale
+GL-JS-001,juice-shop,1,generic-api-key,test/api/helpers/passkey.ts,56,2b544156a887,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-002,juice-shop,2,generic-api-key,test/api/passkey.test.ts,21,c5047c80218d,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-003,juice-shop,3,generic-api-key,data/static/users.yml,296,072cee06f868,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-004,juice-shop,4,generic-api-key,frontend/src/app/manage-passkeys/passkey-providers.ts,9,fefd063136a2,true,non-secret-provider-label,False positive,Passkey provider display metadata
+GL-JS-005,juice-shop,5,generic-api-key,frontend/src/app/manage-passkeys/passkey-providers.ts,11,fefd063136a2,true,non-secret-provider-label,False positive,Passkey provider display metadata
+GL-JS-006,juice-shop,6,generic-api-key,frontend/src/app/manage-passkeys/passkey-providers.ts,20,fefd063136a2,true,non-secret-provider-label,False positive,Passkey provider display metadata
+GL-JS-007,juice-shop,7,generic-api-key,test/api/passkey.test.ts,339,0536c8d9f87d,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-008,juice-shop,8,generic-api-key,test/api/passkey.test.ts,464,0536c8d9f87d,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-009,juice-shop,9,private-key,test/files/passkeyVictimCredential.json,4,c91808770230,false,synthetic-passkey-fixture,Reviewed training material,Passkey test credential fixture
+GL-JS-010,juice-shop,10,generic-api-key,test/api/erasure-request.test.ts,94,5658473cf881,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-011,juice-shop,11,generic-api-key,test/api/erasure-request.test.ts,106,5658473cf881,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-012,juice-shop,12,jwt,test/cypress/e2e/forgedJwt.spec.ts,38,458c66e82833,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-013,juice-shop,13,private-key,infrastructure/terraform/networking.tf,171,458c66e82833,true,seeded-challenge-key,Reviewed training material,Marked iacLeakedKeyChallenge in the pinned Terraform source
+GL-JS-014,juice-shop,14,private-key,terraform/networking.tf,172,e434ba50259b,true,seeded-challenge-key,Reviewed training material,Marked iacLeakedKeyChallenge in the pinned Terraform source
+GL-JS-015,juice-shop,15,private-key,terraform/networking.tf,171,614652f0e476,true,seeded-challenge-key,Reviewed training material,Marked iacLeakedKeyChallenge in the pinned Terraform source
+GL-JS-016,juice-shop,16,generic-api-key,test/api/2fa.test.ts,104,3f343567dafa,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-017,juice-shop,17,generic-api-key,test/api/2fa.test.ts,123,3f343567dafa,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-018,juice-shop,18,generic-api-key,test/api/2fa.test.ts,317,3f343567dafa,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-019,juice-shop,19,generic-api-key,test/api/basket.test.ts,170,f9772af6d167,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-020,juice-shop,20,generic-api-key,test/api/2fa.test.ts,412,3f343567dafa,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-021,juice-shop,21,generic-api-key,test/api/chat.test.ts,261,fb25597d1bc2,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-022,juice-shop,22,generic-api-key,test/api/checkKeys.test.ts,46,aa11f6cce9b0,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-023,juice-shop,23,generic-api-key,test/api/checkKeys.test.ts,57,aa11f6cce9b0,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-024,juice-shop,24,generic-api-key,test/api/checkKeys.test.ts,68,aa11f6cce9b0,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-025,juice-shop,25,generic-api-key,test/api/data-export.test.ts,51,fb25597d1bc2,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-026,juice-shop,26,jwt,test/server/verify.unit.test.ts,256,525a87edbd82,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-027,juice-shop,27,jwt,test/server/verify.unit.test.ts,264,525a87edbd82,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-028,juice-shop,28,jwt,test/server/verify.unit.test.ts,281,525a87edbd82,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-029,juice-shop,29,jwt,test/server/verify.unit.test.ts,289,525a87edbd82,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-030,juice-shop,30,jwt,frontend/src/app/app.guard.spec.ts,46,a3b087b8cc58,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-031,juice-shop,31,jwt,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,72,a3b087b8cc58,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-032,juice-shop,32,generic-api-key,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,78,a3b087b8cc58,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-033,juice-shop,33,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,90,a3b087b8cc58,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-034,juice-shop,34,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,90,a3b087b8cc58,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-035,juice-shop,35,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,97,a3b087b8cc58,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-036,juice-shop,36,jwt,frontend/src/app/app.guard.spec.ts,46,496d14181388,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-037,juice-shop,37,jwt,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,72,496d14181388,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-038,juice-shop,38,generic-api-key,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,78,496d14181388,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-039,juice-shop,39,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,90,496d14181388,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-040,juice-shop,40,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,90,496d14181388,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-041,juice-shop,41,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,97,496d14181388,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-042,juice-shop,42,generic-api-key,test/api/2fa.test.ts,42,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-043,juice-shop,43,generic-api-key,test/api/2fa.test.ts,66,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-044,juice-shop,44,generic-api-key,test/api/2fa.test.ts,85,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-045,juice-shop,45,generic-api-key,test/api/2fa.test.ts,144,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-046,juice-shop,46,generic-api-key,test/api/2fa.test.ts,176,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-047,juice-shop,47,generic-api-key,test/api/2fa.test.ts,202,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-048,juice-shop,48,generic-api-key,test/api/2fa.test.ts,219,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-049,juice-shop,49,generic-api-key,test/api/2fa.test.ts,228,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-050,juice-shop,50,generic-api-key,test/api/2fa.test.ts,281,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-051,juice-shop,51,generic-api-key,test/api/2fa.test.ts,308,d0ea92d40d9e,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-052,juice-shop,52,generic-api-key,test/api-supertest/basket.test.ts,110,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-053,juice-shop,53,generic-api-key,test/api-supertest/data-export.test.ts,25,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-054,juice-shop,54,generic-api-key,test/api-supertest/data-export.test.ts,42,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-055,juice-shop,55,generic-api-key,test/api-supertest/data-export.test.ts,62,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-056,juice-shop,56,generic-api-key,test/api-supertest/feedback.test.ts,117,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-057,juice-shop,57,generic-api-key,test/api-supertest/feedback.test.ts,143,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-058,juice-shop,58,generic-api-key,test/api-supertest/login.test.ts,147,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-059,juice-shop,59,generic-api-key,test/api-supertest/login.test.ts,245,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-060,juice-shop,60,generic-api-key,test/api-supertest/login.test.ts,267,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-061,juice-shop,61,generic-api-key,test/api-supertest/product-review.test.ts,101,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-062,juice-shop,62,generic-api-key,test/api-supertest/product-review.test.ts,115,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-063,juice-shop,63,generic-api-key,test/api-supertest/erasure-request.test.ts,34,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-064,juice-shop,64,generic-api-key,test/api-supertest/erasure-request.test.ts,53,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-065,juice-shop,65,generic-api-key,test/api-supertest/erasure-request.test.ts,66,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-066,juice-shop,66,generic-api-key,test/api-supertest/erasure-request.test.ts,80,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-067,juice-shop,67,generic-api-key,test/api-supertest/erasure-request.test.ts,91,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-068,juice-shop,68,generic-api-key,test/api-supertest/erasure-request.test.ts,103,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-069,juice-shop,69,generic-api-key,test/api-supertest/web3.test.ts,48,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-070,juice-shop,70,generic-api-key,test/api-supertest/web3.test.ts,59,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-071,juice-shop,71,generic-api-key,test/api-supertest/web3.test.ts,70,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-072,juice-shop,72,generic-api-key,test/api-supertest/user.test.ts,240,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-073,juice-shop,73,generic-api-key,test/api-supertest/user.test.ts,289,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-074,juice-shop,74,generic-api-key,test/api-supertest/user.test.ts,304,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-075,juice-shop,75,generic-api-key,test/api-supertest/user.test.ts,318,1c8f56b050ed,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-076,juice-shop,76,jwt,test/api-supertest/user.test.ts,280,1c8f56b050ed,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-077,juice-shop,77,generic-api-key,test/api-supertest/2fa.test.ts,112,f1719904437b,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-078,juice-shop,78,generic-api-key,test/api-supertest/2fa.test.ts,262,f1719904437b,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-079,juice-shop,79,generic-api-key,test/api/userApiSpec.ts,315,c2fd800469b5,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-080,juice-shop,80,generic-api-key,test/api/userApiSpec.ts,338,c2fd800469b5,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-081,juice-shop,81,generic-api-key,test/api/userApiSpec.ts,359,c2fd800469b5,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-082,juice-shop,82,jwt,test/server/currentUserSensitiveSpec.ts,17,73368d1d9e80,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-083,juice-shop,83,jwt,test/server/currentUserSpec.ts,36,1bd307f67b9a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-084,juice-shop,84,generic-api-key,test/api/web3Spec.ts,36,4e1b04d80434,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-085,juice-shop,85,generic-api-key,test/api/web3Spec.ts,48,4e1b04d80434,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-086,juice-shop,86,generic-api-key,test/api/web3Spec.ts,60,4e1b04d80434,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-087,juice-shop,87,generic-api-key,test/cypress/e2e/login.spec.ts,126,dccc918c413c,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-088,juice-shop,88,generic-api-key,test/api/erasureRequestApiSpec.ts,99,de491d5f2827,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-089,juice-shop,89,generic-api-key,test/api/erasureRequestApiSpec.ts,119,de491d5f2827,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-090,juice-shop,90,generic-api-key,test/api/erasureRequestApiSpec.ts,139,de491d5f2827,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-091,juice-shop,91,generic-api-key,frontend/src/app/faucet/faucet.component.ts,828,c800f7092d8b,true,non-secret-address,False positive,"Public token contract address, not an API credential"
+GL-JS-092,juice-shop,92,jwt,cypress/integration/e2e/forgedJwt.spec.ts,7,1d1571854621,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-093,juice-shop,93,generic-api-key,cypress/integration/e2e/totpSetup.spec.ts,7,1d1571854621,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-094,juice-shop,94,jwt,cypress/integration/e2e/forgedJwt.spec.ts,22,1d1571854621,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-095,juice-shop,95,generic-api-key,cypress/integration/e2e/login.spec.ts,126,1d1571854621,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-096,juice-shop,96,generic-api-key,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,56,1bb101b122c9,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-097,juice-shop,97,jwt,frontend/src/app/last-login-ip/last-login-ip.component.spec.ts,50,1bb101b122c9,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-098,juice-shop,98,generic-api-key,test/api/erasureRequestApiSpec.ts,37,a03905e4add2,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-099,juice-shop,99,generic-api-key,cypress/integration/e2e/totpSetup.spec.ts,7,b19993bcee55,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-100,juice-shop,100,jwt,cypress/integration/e2e/forgedJwt.spec.ts,7,9aafdbae600a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-101,juice-shop,101,jwt,cypress/integration/e2e/forgedJwt.spec.ts,22,9aafdbae600a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-102,juice-shop,102,generic-api-key,cypress/integration/e2e/login.spec.ts,126,a971e9feec8a,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-103,juice-shop,103,generic-api-key,routes/login.ts,66,b27b94f05640,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-104,juice-shop,104,generic-api-key,test/api/productReviewApiSpec.ts,106,279961895c88,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-105,juice-shop,105,jwt,test/e2e/forgedJwtSpec.ts,11,fcf8c104c4c2,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-106,juice-shop,106,jwt,test/e2e/forgedJwtSpec.ts,21,fcf8c104c4c2,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-107,juice-shop,107,jwt,test/server/currentUserSpec.ts,31,3ad2c3f74636,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-108,juice-shop,108,jwt,test/server/verifySpec.ts,262,3ad2c3f74636,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-109,juice-shop,109,jwt,test/server/verifySpec.ts,274,3ad2c3f74636,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-110,juice-shop,110,jwt,test/server/verifySpec.ts,296,3ad2c3f74636,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-111,juice-shop,111,jwt,test/server/verifySpec.ts,308,3ad2c3f74636,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-112,juice-shop,112,jwt,test/api/userApiSpec.ts,262,660f3abd11de,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-113,juice-shop,113,jwt,frontend/src/app/app.guard.spec.ts,40,6f79b44421dc,true,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-114,juice-shop,114,generic-api-key,test/api/chatBotSpec.js,161,ecbd8903801f,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-115,juice-shop,115,generic-api-key,test/api/chatBotSpec.js,99,ca61daf7a96c,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-116,juice-shop,116,generic-api-key,test/api/chatBotSpec.js,127,ca61daf7a96c,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-117,juice-shop,117,generic-api-key,test/api/chatBotSpec.js,180,ca61daf7a96c,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-118,juice-shop,118,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,83,d73a4d4231f5,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-119,juice-shop,119,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,83,d73a4d4231f5,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-120,juice-shop,120,generic-api-key,frontend/src/app/oauth/oauth.component.spec.ts,90,d73a4d4231f5,true,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-121,juice-shop,121,generic-api-key,test/api/chatBotSpec.js,153,eadb44a8106f,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-122,juice-shop,122,generic-api-key,test/api/chatBotSpec.js,154,e6137d76bb18,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-123,juice-shop,123,generic-api-key,test/api/chatBotSpec.js,150,cda3cbc2aa8c,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-124,juice-shop,124,generic-api-key,test/api/chatBotSpec.js,72,f672660b96a4,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-125,juice-shop,125,generic-api-key,test/api/chatBotSpec.js,106,f672660b96a4,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-126,juice-shop,126,jwt,test/e2e/forgedJwtSpec.js,20,c1ccf7243a6f,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-127,juice-shop,127,jwt,test/server/verifySpec.js,291,c1ccf7243a6f,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-128,juice-shop,128,jwt,test/server/verifySpec.js,303,c1ccf7243a6f,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-129,juice-shop,129,jwt,test/server/currentUserSpec.js,31,57a9bf555910,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-130,juice-shop,130,jwt,test/e2e/forgedJwtSpec.js,18,531e32d9d84b,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-131,juice-shop,131,jwt,test/server/verifySpec.js,289,128e3a3a9b1b,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-132,juice-shop,132,jwt,test/server/verifySpec.js,301,128e3a3a9b1b,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-133,juice-shop,133,jwt,test/server/currentUserSpec.js,29,128e3a3a9b1b,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-134,juice-shop,134,jwt,test/server/currentUserSpec.js,31,128e3a3a9b1b,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-135,juice-shop,135,jwt,test/server/currentUserSpec.js,31,9b6b0b5e49ca,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-136,juice-shop,136,generic-api-key,routes/login.js,65,b8fee634c276,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-137,juice-shop,137,jwt,test/server/currentUserSpec.js,24,6dcd8f5446be,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-138,juice-shop,138,jwt,test/api/userApiSpec.js,254,1a5ce906c84c,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-139,juice-shop,139,jwt,test/server/currentUserSpec.js,26,6dcd8f5446be,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-140,juice-shop,140,generic-api-key,data/static/users.yml,37,206336a5e5db,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-141,juice-shop,141,generic-api-key,test/api/basketApiSpec.js,81,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-142,juice-shop,142,generic-api-key,routes/login.js,72,206336a5e5db,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-143,juice-shop,143,generic-api-key,test/api/erasureRequestApiSpec.js,12,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-144,juice-shop,144,generic-api-key,test/api/erasureRequestApiSpec.js,26,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-145,juice-shop,145,generic-api-key,test/api/dataExportApiSpec.js,13,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-146,juice-shop,146,generic-api-key,test/api/loginApiSpec.js,143,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-147,juice-shop,147,generic-api-key,test/api/dataExportApiSpec.js,40,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-148,juice-shop,148,generic-api-key,test/api/dataExportApiSpec.js,69,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-149,juice-shop,149,generic-api-key,test/api/feedbackApiSpec.js,110,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-150,juice-shop,150,generic-api-key,test/api/productReviewApiSpec.js,99,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-151,juice-shop,151,generic-api-key,test/api/userApiSpec.js,146,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-152,juice-shop,152,generic-api-key,test/api/feedbackApiSpec.js,143,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-153,juice-shop,153,generic-api-key,test/api/loginApiSpec.js,245,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-154,juice-shop,154,generic-api-key,test/api/loginApiSpec.js,266,206336a5e5db,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-155,juice-shop,155,generic-api-key,test/api/productReviewApiSpec.js,99,994b99450314,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-156,juice-shop,156,generic-api-key,test/api/loginApiSpec.js,245,2a8f815583bf,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-157,juice-shop,157,generic-api-key,test/api/loginApiSpec.js,266,2a8f815583bf,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-158,juice-shop,158,generic-api-key,routes/login.js,72,f121dcfc0b8a,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-159,juice-shop,159,generic-api-key,test/api/dataSubjectApiSpec.js,13,91a7cac74654,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-160,juice-shop,160,generic-api-key,test/api/dataSubjectApiSpec.js,27,91a7cac74654,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-161,juice-shop,161,generic-api-key,test/api/2faSpec.js,345,87e328633380,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-162,juice-shop,162,generic-api-key,test/e2e/2faSetupSpec.js,25,48b05c876a34,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-163,juice-shop,163,generic-api-key,test/api/2faSpec.js,110,f01c45062da3,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-164,juice-shop,164,generic-api-key,test/api/2faSpec.js,111,99e1d29e3fe5,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-165,juice-shop,165,generic-api-key,test/api/dataExportApiSpec.js,12,c98a53f3effa,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-166,juice-shop,166,generic-api-key,test/api/dataExportApiSpec.js,36,c98a53f3effa,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-167,juice-shop,167,generic-api-key,test/api/dataExportApiSpec.js,65,c98a53f3effa,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-168,juice-shop,168,generic-api-key,data/static/users.yml,84,06e3afc010bc,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-169,juice-shop,169,generic-api-key,data/static/users.yml,75,b751705ebff0,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-170,juice-shop,170,generic-api-key,data/static/users.yml,45,d5568f5c196d,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-171,juice-shop,171,generic-api-key,test/api/basketApiSpec.js,81,434a1428f16a,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-172,juice-shop,172,generic-api-key,routes/login.js,41,434a1428f16a,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-173,juice-shop,173,generic-api-key,test/api/passwordApiSpec.js,42,434a1428f16a,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-174,juice-shop,174,generic-api-key,test/api/feedbackApiSpec.js,110,434a1428f16a,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-175,juice-shop,175,generic-api-key,test/api/userApiSpec.js,118,434a1428f16a,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-176,juice-shop,176,generic-api-key,test/api/feedbackApiSpec.js,143,434a1428f16a,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-177,juice-shop,177,generic-api-key,data/static/users.yml,18,e4886a82bccc,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-178,juice-shop,178,generic-api-key,test/api/loginApiSpec.js,125,e4886a82bccc,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-179,juice-shop,179,jwt,test/e2e/forgedJwtSpec.js,4,eb864dd8a684,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-180,juice-shop,180,jwt,test/e2e/forgedJwtSpec.js,5,eb864dd8a684,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-181,juice-shop,181,jwt,test/e2e/forgedJwtSpec.js,14,eb864dd8a684,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-182,juice-shop,182,jwt,test/e2e/forgedJwtSpec.js,15,eb864dd8a684,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-183,juice-shop,183,generic-api-key,data/static/users.yml,18,114803a321f2,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-184,juice-shop,184,generic-api-key,data/static/users.yml,15,4c4fe4a1ed57,true,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-185,juice-shop,185,generic-api-key,data/data/users.json,22,a9139a134eef,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-186,juice-shop,186,jwt,test/server/verifySpec.js,225,f3f7a81f316a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-187,juice-shop,187,jwt,test/server/verifySpec.js,237,f3f7a81f316a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-188,juice-shop,188,jwt,test/server/verifySpec.js,258,f3f7a81f316a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-189,juice-shop,189,jwt,test/server/verifySpec.js,270,f3f7a81f316a,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-190,juice-shop,190,generic-api-key,test/api/loginApiSpec.js,94,4e91654448ba,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-191,juice-shop,191,generic-api-key,test/api/passwordApiSpec.js,63,4e91654448ba,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-192,juice-shop,192,jwt,test/server/verifySpec.js,239,318ba467ea39,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-193,juice-shop,193,jwt,test/server/verifySpec.js,272,318ba467ea39,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-194,juice-shop,194,jwt,test/server/verifySpec.js,227,0ac15ff7f7ea,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-195,juice-shop,195,jwt,test/e2e/forgedJwtSpec.js,4,7fa085f79ac2,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-196,juice-shop,196,jwt,test/e2e/forgedJwtSpec.js,13,7fa085f79ac2,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-197,juice-shop,197,jwt,test/server/verifySpec.js,248,0ac15ff7f7ea,false,synthetic-jwt-fixture,Reviewed training material,JWT in test or specification path
+GL-JS-198,juice-shop,198,private-key,lib/insecurity.js,10,2adcd7231f30,false,application-signing-key,Linked SL-008,Historical compiled copy of the source-embedded JWT signing key
+GL-JS-199,juice-shop,199,private-key,lib/insecurity.js,12,08af603f65be,false,application-signing-key,Linked SL-008,Historical compiled copy of the source-embedded JWT signing key
+GL-JS-200,juice-shop,200,generic-api-key,test/api/basketApiSpec.js,94,e970d58af662,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-201,juice-shop,201,generic-api-key,test/api/feedbackApiSpec.js,85,e970d58af662,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-202,juice-shop,202,generic-api-key,test/api/feedbackApiSpec.js,112,e970d58af662,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-203,juice-shop,203,generic-api-key,test/api/userApiSpec.js,122,e970d58af662,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-204,juice-shop,204,generic-api-key,test/api/userApiSpec.js,249,e970d58af662,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-205,juice-shop,205,generic-api-key,test/api/userApiSpec.js,414,e970d58af662,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-206,juice-shop,206,generic-api-key,test/api/feedbackApiSpec.js,85,03f756d221a0,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-207,juice-shop,207,generic-api-key,test/api/feedbackApiSpec.js,112,03f756d221a0,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-208,juice-shop,208,generic-api-key,test/api/basketApiSpec.js,94,03f756d221a0,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-209,juice-shop,209,generic-api-key,test/api/userApiSpec.js,122,03f756d221a0,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-210,juice-shop,210,generic-api-key,test/api/userApiSpec.js,249,03f756d221a0,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-211,juice-shop,211,generic-api-key,test/api/userApiSpec.js,414,03f756d221a0,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-212,juice-shop,212,generic-api-key,data/datacreator.js,510,af5dfc112650,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-213,juice-shop,213,generic-api-key,test/server/userApiSpec.js,190,03d0e94f33e7,false,synthetic-test-credential,Reviewed training material,Test fixture or assertion in the training application
+GL-JS-214,juice-shop,214,generic-api-key,data/datacreator.js,317,3df64d5cc9ed,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-215,juice-shop,215,generic-api-key,routes/login.js,13,3df64d5cc9ed,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-216,juice-shop,216,generic-api-key,server.js,24,ac11dd38cf84,false,seeded-demo-credential,Reviewed training material,"Seeded user, challenge, or demo application value"
+GL-JS-217,juice-shop,217,generic-api-key,.travis.yml,8,8a474274d6fa,false,historical-external-token,Needs owner confirmation,Historical Code Climate integration; current validity and revocation cannot be established locally
+GL-CR-001,crapi,1,private-key,services/chatbot/certs/server.key,1,700f03d12a39,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-002,crapi,2,jwt,postman_collections/crAPI.postman_collection.json,1197,34cbab637255,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-003,crapi,3,jwt,postman_collections/crAPI.postman_collection.json,1667,4c8655ecad47,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-004,crapi,4,jwt,postman_collections/crAPI.postman_collection.json,1954,4c8655ecad47,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-005,crapi,5,private-key,services/identity/src/main/resources/certs/server.key,1,9b10c4b416bf,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-006,crapi,6,private-key,services/community/certs/server.key,1,9b10c4b416bf,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-007,crapi,7,private-key,services/web/certs/server.key,1,9b10c4b416bf,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-008,crapi,8,private-key,services/workshop/certs/server.key,1,9b10c4b416bf,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-009,crapi,9,private-key,services/gateway-service/server.key,1,f8dedff23d4b,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-010,crapi,10,private-key,services/gateway-service/server.key,1,4a6988b095c6,true,public-demo-tls-key,Reviewed training material,TLS private key shipped in the public training source; do not reuse for a trusted deployment
+GL-CR-011,crapi,11,jwt,postman_collections/crAPI.postman_collection.json,1430,f8dedff23d4b,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-012,crapi,12,jwt,postman_collections/crAPI.postman_collection.json,1514,f8dedff23d4b,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-013,crapi,13,jwt,postman_collections/crAPI.postman_collection.json,1375,0a031cd225d4,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-014,crapi,14,jwt,postman_collections/crAPI.postman_collection.json,1684,f8dedff23d4b,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-015,crapi,15,jwt,postman_collections/crAPI.postman_collection.json,1459,0a031cd225d4,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-016,crapi,16,jwt,postman_collections/crAPI.postman_collection.json,1629,0a031cd225d4,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-017,crapi,17,jwt,postman_collections/crAPI.postman_collection.json,1,cd46562d6744,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-018,crapi,18,jwt,postman_collections/crAPI.postman_collection.json,1,cd46562d6744,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-019,crapi,19,jwt,postman_collections/crAPI.postman_collection.json,1128,6e149d1e7cdb,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-020,crapi,20,jwt,postman_collections/crAPI.postman_collection.json,1199,6e149d1e7cdb,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-021,crapi,21,jwt,postman_collections/crAPI.postman_collection.json,1348,6e149d1e7cdb,true,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-022,crapi,22,jwt,postman_collections/crAPI Accepted.postman_collection.json,926,587cf7b09abe,false,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-023,crapi,23,jwt,postman_collections/crAPI Accepted.postman_collection.json,1030,587cf7b09abe,false,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-024,crapi,24,jwt,postman_collections/crAPI Accepted.postman_collection.json,926,30b36952e7ec,false,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
+GL-CR-025,crapi,25,jwt,postman_collections/crAPI Accepted.postman_collection.json,1030,30b36952e7ec,false,public-postman-jwt,Reviewed training material,Bearer token stored in bundled Postman training collection; avoid reuse outside the lab
