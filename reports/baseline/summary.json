@@ -29,8 +29,9 @@
       "candidates": 179
     },
     "dast_active": {
-      "status": "incomplete",
-      "reason": "ZAP active job exceeded process timeout without a report"
+      "status": "completed",
+      "progress_percent": 100,
+      "alert_categories": 4
     }
   },
   "crapi": {
@@ -63,8 +64,9 @@
       "candidates": 18189
     },
     "dast_active": {
-      "status": "incomplete",
-      "reason": "ZAP active job exceeded process timeout without a report"
+      "status": "completed",
+      "progress_percent": 100,
+      "alert_categories": 11
     }
   }
 }

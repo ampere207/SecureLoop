@@ -15,6 +15,8 @@ The [preflight snapshot](baseline/metadata.json) records the environment. These 
 
 The application baselines are recorded in `reports/baseline/summary.json`, with scope and limits in `reports/coverage-analysis.md`. Before triage, distinguish scanner candidates from validated findings. Record each run following the [evidence guide](README.md). A component inventory alone cannot establish vulnerability status.
 
+Both application active ZAP runs completed at 100% and saved JSON reports under `reports/raw/baseline/<target>/zap-active-api.json`. They used unauthenticated coverage and excluded rule 40026 because its browser dependency failed in this WSL environment. The reports are inputs to finding validation, not confirmed vulnerability lists.
+
 ## ZAP exercise
 
 Run `make zap-demo` from the project root. The script starts a temporary Python HTTP server on loopback, requests one static page through ZAP, waits for passive processing, checks that the site appears in the report and replaces the local exercise JSON. It stops the server on exit.

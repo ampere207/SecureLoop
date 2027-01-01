@@ -1,6 +1,6 @@
 {
   "prepared_at_utc": "2026-12-31T12:34:35.369655+00:00",
-  "stage": "application-baseline-scoped",
+  "stage": "application-baseline-collected",
   "targets": {
     "juice-shop": {
       "upstream": "https://github.com/juice-shop/juice-shop",
@@ -48,60 +48,6 @@
     "DownloadedAt": "2026-12-31T05:31:40.009521521Z"
   },
   "assessment_runs": [
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/gitleaks.json",
-      "sha256": "9e2cf87059550f7959a2ffcabfc1ff32bf97fb35dd18e65a0a2056fbfc9cbfd9",
-      "size_bytes": 211769
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/semgrep-app.json",
-      "sha256": "231474e248f12bb72d514d88e289a77d2fc8d57da3824c7c8463b9c4efaba4a6",
-      "size_bytes": 83499
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/semgrep-code.json",
-      "sha256": "cd085384777f01a5bbaac781f8846e3e252e9b128c8f696f28334dd5bd06e37c",
-      "size_bytes": 50940
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/semgrep.json",
-      "sha256": "a7f00ae9b77e1836b417d7b25f16333dc7cc97d52cdb3f26fb6672067c2765d9",
-      "size_bytes": 191782
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/trivy-fs.json",
-      "sha256": "587a8e79893d1aaf2236dd6cfd860246c7d3de23aafefd385c15261a29411bde",
-      "size_bytes": 2747
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/trivy-image.cdx.json",
-      "sha256": "b0693ca90ff8d476b79ffebdff16410e0e1c8d7d93002b7a904348d8ef95624f",
-      "size_bytes": 1229800
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/trivy-image.json",
-      "sha256": "7b78a1540aa9e9375178109f487a01adf78c4489fa9dac407a1ef152c68d849b",
-      "size_bytes": 1170413
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/zap-expanded.json",
-      "sha256": "eb1323d57b1cf5561e7ab0a5154d2de63f67a7a267e0f2fced97f44dedfc63de",
-      "size_bytes": 13981
-    },
-    {
-      "application": "juice-shop",
-      "file": "reports/raw/baseline/juice-shop/zap.json",
-      "sha256": "1fa4a9cbb45fdb987fa6a33c6b067328261ab28b47e5b7ba75641c7947a1993b",
-      "size_bytes": 6701
-    },
     {
       "application": "crapi",
       "file": "reports/raw/baseline/crapi/gitleaks.json",
@@ -194,6 +140,18 @@
     },
     {
       "application": "crapi",
+      "file": "reports/raw/baseline/crapi/zap-active-api-status.json",
+      "sha256": "e5e5ce149231ee93fccf20e288a9790ca89451f8680e607ef677076713e17f49",
+      "size_bytes": 606
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/zap-active-api.json",
+      "sha256": "4a98127213fe367351e2e4571252448b78f1354e1c51eff0d581863b960bba34",
+      "size_bytes": 31275
+    },
+    {
+      "application": "crapi",
       "file": "reports/raw/baseline/crapi/zap-expanded.json",
       "sha256": "84d1c7d2acb13ce272d6a50562214cfd652f5f1948a21b0fe5b0489dbf8943cf",
       "size_bytes": 24577
@@ -203,9 +161,75 @@
       "file": "reports/raw/baseline/crapi/zap.json",
       "sha256": "3df62fe2b771a4f41247ef89ee03a7f73b7731bec7517d8085f2cfa9a162b70f",
       "size_bytes": 8826
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/gitleaks.json",
+      "sha256": "9e2cf87059550f7959a2ffcabfc1ff32bf97fb35dd18e65a0a2056fbfc9cbfd9",
+      "size_bytes": 211769
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/semgrep-app.json",
+      "sha256": "231474e248f12bb72d514d88e289a77d2fc8d57da3824c7c8463b9c4efaba4a6",
+      "size_bytes": 83499
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/semgrep-code.json",
+      "sha256": "cd085384777f01a5bbaac781f8846e3e252e9b128c8f696f28334dd5bd06e37c",
+      "size_bytes": 50940
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/semgrep.json",
+      "sha256": "a7f00ae9b77e1836b417d7b25f16333dc7cc97d52cdb3f26fb6672067c2765d9",
+      "size_bytes": 191782
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/trivy-fs.json",
+      "sha256": "587a8e79893d1aaf2236dd6cfd860246c7d3de23aafefd385c15261a29411bde",
+      "size_bytes": 2747
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/trivy-image.cdx.json",
+      "sha256": "b0693ca90ff8d476b79ffebdff16410e0e1c8d7d93002b7a904348d8ef95624f",
+      "size_bytes": 1229800
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/trivy-image.json",
+      "sha256": "7b78a1540aa9e9375178109f487a01adf78c4489fa9dac407a1ef152c68d849b",
+      "size_bytes": 1170413
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/zap-active-api-status.json",
+      "sha256": "561f1d0be220d0fcf0ee4722c0208c31dbc75f98163d8c5ec0a234370f054ad9",
+      "size_bytes": 551
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/zap-active-api.json",
+      "sha256": "a50e0f8de88b1169c72371ed1ffc4a4480e7dbf85ded1b2c3fd895bbfb52edd9",
+      "size_bytes": 19571
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/zap-expanded.json",
+      "sha256": "eb1323d57b1cf5561e7ab0a5154d2de63f67a7a267e0f2fced97f44dedfc63de",
+      "size_bytes": 13981
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/zap.json",
+      "sha256": "1fa4a9cbb45fdb987fa6a33c6b067328261ab28b47e5b7ba75641c7947a1993b",
+      "size_bytes": 6701
     }
   ],
-  "baseline_recorded_at_utc": "2027-01-01T07:21:35.168318+00:00",
+  "baseline_recorded_at_utc": "2027-01-01T10:44:50.660449+00:00",
   "trivy_java_db": {
     "Version": 1,
     "NextUpdate": "2027-01-03T01:04:18.413984934Z",

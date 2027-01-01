@@ -33,7 +33,16 @@ for name in ('juice-shop','crapi'):
    image_counts.append(sum(len(x.get('Vulnerabilities') or []) for x in data.get('Results') or []))
   except (ValueError,UnicodeError): pass
  info['containers']={'status':'complete' if len(image_counts)==(1 if name=='juice-shop' else 10) else 'partial','images_scanned':len(image_counts),'images_expected':1 if name=='juice-shop' else 10,'candidates':sum(image_counts)}
- info['dast_active']={'status':'incomplete','reason':'ZAP active job exceeded process timeout without a report'}
+ active_status_file=base/'zap-active-api-status.json'
+ active_report_file=base/'zap-active-api.json'
+ if active_status_file.exists():
+  active=json.loads(active_status_file.read_text())
+  if active_report_file.exists() and active.get('status') in ('completed','stopped_at_limit'):
+   info['dast_active']={'status':active['status'],'progress_percent':active.get('active_progress_percent'),'alert_categories':active.get('alert_categories')}
+  else:
+   info['dast_active']={'status':'incomplete','reason':active.get('error','no usable report')}
+ else:
+  info['dast_active']={'status':'incomplete','reason':'no usable active report'}
  out[name]=info
 Path('reports/baseline/summary.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(out,indent=2))

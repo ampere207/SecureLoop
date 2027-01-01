@@ -39,4 +39,4 @@ For source findings, include file, line, severity, impact, and suggested fix. Fo
 
 ## Current state
 
-The application baseline reports are saved under ignored `reports/raw/baseline/`. The register still has a header and no rows because the scanner candidates have not been manually validated. Read `reports/coverage-analysis.md` before selecting candidates.
+Day 3 triage of the selected shortlist is complete. The application baseline reports remain under ignored `reports/raw/baseline/`. The register has 15 cases: 14 validated observations with stated proof limits and one false-positive ZAP SQL injection alert, SL-003. Read `reports/day-3-shortlist.md` for priority and coverage limits. Runtime verification and remediation are subsequent work.
