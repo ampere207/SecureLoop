@@ -39,7 +39,9 @@ The desired outcome is a small, reproducible set of **verified security improvem
 
 Baseline reports have been collected for both applications. The application code Semgrep runs completed with zero scanner errors. Git history, dependency or runtime image, and expanded passive ZAP reports are also available. The [coverage analysis](reports/coverage-analysis.md) states what each run reached and where coverage is limited. The [baseline summary](reports/baseline/summary.json) provides machine-readable counts and status.
 
-The raw reports stay local under `reports/raw/baseline/` and are excluded from Git. Day 3 triage of the selected cases is recorded in [the finding register](reports/findings.csv) and individual case notes under `assessments/`: 14 validated observations with explicit proof limits and one false-positive SQL injection alert. Both ZAP active runs completed and saved reports. They were unauthenticated and excluded the browser-dependent DOM XSS rule. Remediation and regression checks are the next stage.
+The raw reports stay local under `reports/raw/baseline/` and are excluded from Git. Day 3 triage of the selected cases is recorded in [the finding register](reports/findings.csv) and individual case notes under `assessments/`: 14 validated observations with explicit proof limits and one false-positive SQL injection alert. Both ZAP active runs completed and saved reports. They were unauthenticated and excluded the browser-dependent DOM XSS rule.
+
+Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed on local branches in the two application forks. [The remediation record](remediation/day-4.md) links each change and its bounded checks. These cases remain at `Fix implemented` until tests pass against patched application builds.
 
 ## Run the local environment
 

@@ -26,6 +26,7 @@ A finding enters the review queue only when its report completed and identifies 
 | False positive | Evidence contradicts the scanner claim |
 | Accepted risk | Confirmed issue with documented reason and review date |
 | Remediation planned | Fix selected and tracked |
+| Fix implemented | Source change committed and bounded checks run; patched runtime or full regression verification still pending |
 | Fixed | Fix and regression checks passed |
 | Incomplete evidence | Scan failed, lacked coverage, or needs additional proof |
 
