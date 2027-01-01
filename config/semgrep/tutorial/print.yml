@@ -1,0 +1,6 @@
+rules:
+  - id: tutorial.direct-print
+    languages: [python]
+    severity: INFO
+    message: Direct print call in the tutorial.
+    pattern: print($VALUE)

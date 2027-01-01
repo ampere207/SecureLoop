@@ -1,0 +1,14 @@
+rules:
+  - id: tutorial.context
+    languages: [python]
+    severity: INFO
+    message: Selected output call inside display.
+    patterns:
+      - pattern-either:
+          - pattern: print(...)
+          - pattern: logger.info(...)
+      - pattern-inside: |
+          def display(...):
+              ...
+      - pattern-not: print()
+      - pattern-not: print("ready")

@@ -31,3 +31,7 @@ trivy-db:
 .PHONY: check-sources
 check-sources:
 	python3 scripts/check-sources.py
+
+.PHONY: zap-demo
+zap-demo:
+	bash scripts/zap-demo.sh

@@ -1,0 +1,6 @@
+rules:
+  - id: tutorial.repeated-argument
+    languages: [python]
+    severity: INFO
+    message: Both print arguments match.
+    pattern: print($VALUE, $VALUE)

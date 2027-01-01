@@ -28,3 +28,5 @@ Allow time for service health checks. Run one target at a time and use synthetic
 - `assessments/`, `remediation/`, `reports/` and `policies/` will hold reviewed evidence and security decisions.
 
 Keep raw output under ignored `reports/raw/`. Review and redact evidence before committing.
+
+See the [Day 2 exercise results](reports/day-2.md) for the four fixture checks and remaining assessment work.
