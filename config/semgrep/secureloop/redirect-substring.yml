@@ -1,0 +1,19 @@
+rules:
+  - id: secureloop.redirect-allowlist-substring
+    languages: [typescript]
+    severity: WARNING
+    message: A substring check on the raw redirect destination can accept an untrusted host. Parse the URL and compare origin and allowed path.
+    metadata:
+      cwe: CWE-601
+      secureloop_findings: [SL-010]
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              function isRedirectAllowed($URL: string) {
+                ...
+              }
+          - pattern-inside: |
+              export const isRedirectAllowed = ($URL: string) => {
+                ...
+              }
+      - pattern: $URL.includes($ALLOWED)

@@ -43,6 +43,8 @@ The raw reports stay local under `reports/raw/baseline/` and are excluded from G
 
 Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in the two application forks. [The remediation record](remediation/day-4.md) links each change. [Day 5 verification](remediation/day-5.md) records patched Juice Shop HTTP checks, a pinned baseline comparison, and a real in-memory Chroma session isolation test. The finding register distinguishes verified fix boundaries from remaining full-build and end-to-end coverage gaps.
 
+[Day 6 detection rules](reports/day-6-detection-rules.md) cover the three source patterns behind those fixes. All three rule fixture tests passed; the rules found the four expected baseline locations and no matches in the corresponding fixed files.
+
 ## Run the local environment
 
 The workstation uses Kali in WSL2 with native Semgrep, Gitleaks, Trivy, and ZAP. Docker Desktop runs the applications. See [setup](docs/setup.md) for the source checkouts and tool installation.

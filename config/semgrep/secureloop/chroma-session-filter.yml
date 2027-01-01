@@ -1,0 +1,13 @@
+rules:
+  - id: secureloop.chroma-retriever-without-session-filter
+    languages: [python]
+    severity: ERROR
+    message: Scope the chat retriever to the current session with a Chroma metadata filter.
+    metadata:
+      cwe: CWE-639
+      secureloop_findings: [SL-011]
+    patterns:
+      - pattern-inside: |
+          def get_retriever_tool(...):
+              ...
+      - pattern: $VECTORSTORE.as_retriever()

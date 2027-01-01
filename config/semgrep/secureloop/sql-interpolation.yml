@@ -1,0 +1,13 @@
+rules:
+  - id: secureloop.sequelize-interpolated-sql
+    languages: [typescript]
+    severity: ERROR
+    message: Bind values with Sequelize replacements or bind parameters instead of interpolating SQL text.
+    metadata:
+      cwe: CWE-89
+      secureloop_findings: [SL-001, SL-002]
+    patterns:
+      - pattern: $DB.query(`...${$VALUE}...`, ...)
+      - metavariable-regex:
+          metavariable: $DB
+          regex: .*sequelize
