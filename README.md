@@ -1,32 +1,73 @@
 # SecureLoop
 
-A local Application Security and DevSecOps lab for tracing findings from assessment through remediation, regression testing and CI enforcement.
+**Application security, from first finding to lasting fix.**
 
-**Day 1 · Infrastructure.** No assessment results have been recorded yet.
+SecureLoop is a local security engineering lab built around two intentionally vulnerable applications, [OWASP Juice Shop](https://github.com/juice-shop/juice-shop) and [OWASP crAPI](https://github.com/OWASP/crAPI). The goal is to follow a finding through its full lifecycle: collect evidence, decide whether it matters, fix the cause in source code, verify the behavior, and add a check that helps prevent its return.
 
-## Run locally
+```text
+Pinned source and images
+          ↓
+SAST · secrets · dependencies · containers · DAST
+          ↓
+Validate → prioritize → remediate → regression test
+          ↓
+Baseline comparison → CI security gates
+```
 
-Use Docker Desktop with Linux containers, Docker Compose supporting `!override` (2.24.4+), Git and Make. Follow the [source and native scanner setup](docs/setup.md) first. [Juice Shop](lab/juice-shop/README.md) runs independently.
+## The lab
 
-```sh
-make check-sources # verify clean source trees against both pins
-make check-tools # test scanners on temporary fixtures
-make setup       # validate Docker and both Compose configurations
-make juice-shop  # http://127.0.0.1:3000
-make shutdown    # retain database volumes
-make crapi       # http://127.0.0.1:8888
+| Target | Role | Local entry point |
+| --- | --- | --- |
+| **Juice Shop** | Primary web application for source review, remediation, and regression tests | `http://127.0.0.1:3000` |
+| **crAPI** | API and microservice target for focused authorization and service security work | `http://127.0.0.1:8888` |
+
+Both applications run in separate Docker Compose projects on the local Docker Desktop engine. Their upstream source revisions and runtime image digests are pinned in [target definitions](lab/targets.yml) and Compose files. Application changes belong in the [Juice Shop fork](https://github.com/ampere207/juice-shop) and [crAPI fork](https://github.com/ampere207/crAPI), with this repository holding the assessment method, shared tooling, findings, and evidence links.
+
+## Security workflow
+
+| Stage | What it produces |
+| --- | --- |
+| **Assess** | Semgrep source findings, Gitleaks history findings, Trivy dependency and image reports, and ZAP runtime observations |
+| **Validate and prioritize** | Reviewed findings with evidence, affected component, severity rationale, root cause, and a clear status |
+| **Remediate** | Focused changes in the application forks, linked to the finding they address |
+| **Verify** | Security regression tests, functional checks, and before-and-after evidence |
+| **Prevent** | Custom Semgrep rules, report comparison, and security checks in GitHub Actions |
+
+The desired outcome is a small, reproducible set of **verified security improvements**. Scanner alerts are candidates for review. Counts of alerts are not counts of confirmed vulnerabilities.
+
+## Current assessment evidence
+
+Baseline reports have been collected for both applications. The application code Semgrep runs completed with zero scanner errors. Git history, dependency or runtime image, and expanded passive ZAP reports are also available. The [coverage analysis](reports/coverage-analysis.md) states what each run reached and where coverage is limited. The [baseline summary](reports/baseline/summary.json) provides machine-readable counts and status.
+
+The raw reports stay local under `reports/raw/baseline/` and are excluded from Git. Reviewed findings will be recorded in [the finding register](reports/findings.csv) and individual case notes under `assessments/`. No scanner candidate has been marked validated yet. The ZAP active scan attempts did not produce usable reports, so active DAST remains open in the coverage record.
+
+## Run the local environment
+
+The workstation uses Kali in WSL2 with native Semgrep, Gitleaks, Trivy, and ZAP. Docker Desktop runs the applications. See [setup](docs/setup.md) for the source checkouts and tool installation.
+
+```bash
+make check-sources  # verify both pinned source checkouts
+make check-tools    # exercise the four native scanners on safe fixtures
+make setup          # validate Docker and Compose configuration
+make juice-shop     # start Juice Shop on localhost:3000
+make shutdown       # stop lab containers, keeping database volumes
+make crapi          # start crAPI on localhost:8888
 make shutdown
 ```
 
-Allow time for service health checks. Run one target at a time and use synthetic data only. Keep ports local and disable public forwarding.
+Run one application at a time on a memory-constrained workstation. Use synthetic accounts and keep the lab on localhost.
 
-## Repository guide
+## Explore the repository
 
-- [Scope](docs/scope.md) and [architecture](docs/architecture.md) describe the engagement and isolation boundaries.
-- [Targets](lab/targets.yml) records upstream revisions. Compose files pin runtime images by digest.
-- `config/`, `scripts/`, `tests/security/` and `.github/workflows/` are reserved for scanner configuration, reporting, shared checks and CI.
-- `assessments/`, `remediation/`, `reports/` and `policies/` will hold reviewed evidence and security decisions.
+| Path | Purpose |
+| --- | --- |
+| [`lab/`](lab/) | Pinned targets and Compose configuration |
+| [`config/`](config/) | Scanner rules and configuration |
+| [`reports/`](reports/) | Baseline metadata, coverage analysis, and reviewed summaries |
+| [`assessments/`](assessments/) | Application assessments and finding case notes |
+| [`remediation/`](remediation/) | Before-and-after remediation records |
+| [`scripts/`](scripts/) | Reusable checks and report processing |
+| [`policies/`](policies/) | Baseline-aware security gate policy |
+| [`.github/workflows/`](.github/workflows/) | Continuous security workflows |
 
-Keep raw output under ignored `reports/raw/`. Review and redact evidence before committing.
-
-See the [Day 2 exercise results](reports/day-2.md) for the four fixture checks and remaining assessment work.
+For the assessment boundaries and runtime design, read [scope](docs/scope.md) and [architecture](docs/architecture.md). The [evidence guide](reports/README.md) explains how raw scanner output and reviewed material are handled.

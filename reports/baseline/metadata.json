@@ -1,6 +1,6 @@
 {
   "prepared_at_utc": "2026-12-31T12:34:35.369655+00:00",
-  "stage": "preflight",
+  "stage": "application-baseline-scoped",
   "targets": {
     "juice-shop": {
       "upstream": "https://github.com/juice-shop/juice-shop",
@@ -47,5 +47,169 @@
     "UpdatedAt": "2026-12-31T01:11:15.678061845Z",
     "DownloadedAt": "2026-12-31T05:31:40.009521521Z"
   },
-  "assessment_runs": []
+  "assessment_runs": [
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/gitleaks.json",
+      "sha256": "9e2cf87059550f7959a2ffcabfc1ff32bf97fb35dd18e65a0a2056fbfc9cbfd9",
+      "size_bytes": 211769
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/semgrep-app.json",
+      "sha256": "231474e248f12bb72d514d88e289a77d2fc8d57da3824c7c8463b9c4efaba4a6",
+      "size_bytes": 83499
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/semgrep-code.json",
+      "sha256": "cd085384777f01a5bbaac781f8846e3e252e9b128c8f696f28334dd5bd06e37c",
+      "size_bytes": 50940
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/semgrep.json",
+      "sha256": "a7f00ae9b77e1836b417d7b25f16333dc7cc97d52cdb3f26fb6672067c2765d9",
+      "size_bytes": 191782
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/trivy-fs.json",
+      "sha256": "587a8e79893d1aaf2236dd6cfd860246c7d3de23aafefd385c15261a29411bde",
+      "size_bytes": 2747
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/trivy-image.cdx.json",
+      "sha256": "b0693ca90ff8d476b79ffebdff16410e0e1c8d7d93002b7a904348d8ef95624f",
+      "size_bytes": 1229800
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/trivy-image.json",
+      "sha256": "7b78a1540aa9e9375178109f487a01adf78c4489fa9dac407a1ef152c68d849b",
+      "size_bytes": 1170413
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/zap-expanded.json",
+      "sha256": "eb1323d57b1cf5561e7ab0a5154d2de63f67a7a267e0f2fced97f44dedfc63de",
+      "size_bytes": 13981
+    },
+    {
+      "application": "juice-shop",
+      "file": "reports/raw/baseline/juice-shop/zap.json",
+      "sha256": "1fa4a9cbb45fdb987fa6a33c6b067328261ab28b47e5b7ba75641c7947a1993b",
+      "size_bytes": 6701
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/gitleaks.json",
+      "sha256": "df7fa66aa82e784be72bfe732ec9caabea34702c08fa09baa8b8f280222695d4",
+      "size_bytes": 33137
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/semgrep-app.json",
+      "sha256": "faa88bc1efd8c71767aa9beaafd386de0fd87f3e1eab83e09959e2eb3bb8c0d5",
+      "size_bytes": 87739
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/semgrep-code.json",
+      "sha256": "aedd0c41bebd544a17311b5e421e685b0ec3eef63c18bdcae4a306fb80bad424",
+      "size_bytes": 87593
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/semgrep.json",
+      "sha256": "a85be77c2671b81aa34d56258a83eb1de1340d5a5047201a17a65d60fd637d44",
+      "size_bytes": 225394
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-fs.json",
+      "sha256": "c031f67625fb32c2e57f58ecc9817043d6ef501f6a7669788ceb28654a9963bb",
+      "size_bytes": 2516700
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-chromadb-chroma.json",
+      "sha256": "9b30284e9915b19e443c18eb321ee01812172bde7d786f1de8c4121a615862dd",
+      "size_bytes": 3493939
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-crapi-chatbot.json",
+      "sha256": "482e8338463880decb508314327dcb6525e4af7d5f8c37306370dab3da76272c",
+      "size_bytes": 67851116
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-crapi-community.json",
+      "sha256": "99e140066786c70d8db67e7c9852c98d5141687ef0e517db34cd0db597cc4260",
+      "size_bytes": 1698750
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-crapi-identity.json",
+      "sha256": "d6b3caf2aa6b8c893f72b4d54154052d226d4b5eb6aafeb2f7599c87c584c8da",
+      "size_bytes": 5708058
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-crapi-web.json",
+      "sha256": "1e950dadda51e87ae4811df0e0bc4f84650d8b55e61478dd70481100110266d4",
+      "size_bytes": 1565124
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-crapi-workshop.json",
+      "sha256": "b35d358afce193145d7ede5279a46c0e49d5aaca9353ceb9ed78068fb816874f",
+      "size_bytes": 3459532
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-gateway-service.json",
+      "sha256": "0978fcbb4298b34be262011636dae661195c0905c69356b3ec0dc4842100a0fa",
+      "size_bytes": 2695857
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-crapi-mailhog.json",
+      "sha256": "c8b4ffec87e550d14ed6bca812a932b67d7f7dc058b73f32b132597569ef0261",
+      "size_bytes": 1371580
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-mongo.json",
+      "sha256": "911dd1176d94791e97132cd1d334620e05667b855723d01208fa054b2a08c3f6",
+      "size_bytes": 5026453
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/trivy-image-postgres.json",
+      "sha256": "85dbb764ce528c8143d7c71bf9a31d9824db32bfbad046b8536f93673438a4b7",
+      "size_bytes": 3969753
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/zap-expanded.json",
+      "sha256": "84d1c7d2acb13ce272d6a50562214cfd652f5f1948a21b0fe5b0489dbf8943cf",
+      "size_bytes": 24577
+    },
+    {
+      "application": "crapi",
+      "file": "reports/raw/baseline/crapi/zap.json",
+      "sha256": "3df62fe2b771a4f41247ef89ee03a7f73b7731bec7517d8085f2cfa9a162b70f",
+      "size_bytes": 8826
+    }
+  ],
+  "baseline_recorded_at_utc": "2027-01-01T07:21:35.168318+00:00",
+  "trivy_java_db": {
+    "Version": 1,
+    "NextUpdate": "2027-01-03T01:04:18.413984934Z",
+    "UpdatedAt": "2026-12-31T01:04:18.413985494Z",
+    "DownloadedAt": "2027-01-01T07:01:57.843440591Z"
+  }
 }

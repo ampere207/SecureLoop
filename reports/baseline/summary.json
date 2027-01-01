@@ -1,0 +1,70 @@
+{
+  "juice-shop": {
+    "sast": {
+      "status": "complete",
+      "candidates": 14,
+      "errors": 0,
+      "files_scanned": 450
+    },
+    "secrets": {
+      "status": "complete",
+      "candidates": 217
+    },
+    "sca": {
+      "status": "limited",
+      "candidates": 0,
+      "targets_with_results": 0,
+      "note": "resolved dependencies recorded in image report and CycloneDX SBOM"
+    },
+    "dast": {
+      "status": "limited",
+      "candidates": 3,
+      "sites": 1,
+      "scope": "bounded spider or OpenAPI import, unauthenticated passive checks"
+    },
+    "containers": {
+      "status": "complete",
+      "images_scanned": 1,
+      "images_expected": 1,
+      "candidates": 179
+    },
+    "dast_active": {
+      "status": "incomplete",
+      "reason": "ZAP active job exceeded process timeout without a report"
+    }
+  },
+  "crapi": {
+    "sast": {
+      "status": "complete",
+      "candidates": 50,
+      "errors": 0,
+      "files_scanned": 372
+    },
+    "secrets": {
+      "status": "complete",
+      "candidates": 25
+    },
+    "sca": {
+      "status": "complete",
+      "candidates": 395,
+      "targets_with_results": 5,
+      "note": ""
+    },
+    "dast": {
+      "status": "limited",
+      "candidates": 8,
+      "sites": 1,
+      "scope": "bounded spider or OpenAPI import, unauthenticated passive checks"
+    },
+    "containers": {
+      "status": "complete",
+      "images_scanned": 10,
+      "images_expected": 10,
+      "candidates": 18189
+    },
+    "dast_active": {
+      "status": "incomplete",
+      "reason": "ZAP active job exceeded process timeout without a report"
+    }
+  }
+}

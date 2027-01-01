@@ -11,5 +11,6 @@ reports/raw/
 reports/**/*.json
 *.sarif
 !reports/baseline/metadata.json
+!reports/baseline/summary.json
 reports/baseline/*/*/*
 !reports/baseline/*/*/.gitkeep

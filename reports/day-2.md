@@ -1,5 +1,7 @@
 # Day 2 · Scanner exercises
 
+Application assessment results are recorded in `reports/coverage-analysis.md` and `reports/baseline/summary.json`. The exercise results below are separate from those baselines.
+
 The [preflight snapshot](baseline/metadata.json) records the environment. These exercises use synthetic inputs. They contribute no application findings or remediation metrics.
 
 | Tool | Evidence under ignored reports/raw/fixtures/ | Verified result |
@@ -11,7 +13,7 @@ The [preflight snapshot](baseline/metadata.json) records the environment. These 
 
 ## Handoff to triage
 
-The Juice Shop and crAPI assessment baselines are still outstanding. Before triage, distinguish completed reports from missing coverage. Record each run following the [evidence guide](README.md). A missing report is an unknown result. A component inventory alone cannot establish vulnerability status.
+The application baselines are recorded in `reports/baseline/summary.json`, with scope and limits in `reports/coverage-analysis.md`. Before triage, distinguish scanner candidates from validated findings. Record each run following the [evidence guide](README.md). A component inventory alone cannot establish vulnerability status.
 
 ## ZAP exercise
 

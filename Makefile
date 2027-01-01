@@ -35,3 +35,7 @@ check-sources:
 .PHONY: zap-demo
 zap-demo:
 	bash scripts/zap-demo.sh
+
+.PHONY: report-demo
+report-demo:
+	python3 scripts/report-demo.py
