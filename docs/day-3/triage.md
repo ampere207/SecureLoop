@@ -2,7 +2,7 @@
 
 ## Inputs
 
-Read the baseline reports from `reports/baseline/<target>/`. Keep the original JSON files local. The two source pins are in `lab/targets.yml`. The exercise reports in `reports/raw/fixtures/` are excluded.
+Read the baseline reports from the ignored `reports/raw/baseline/<target>/` directories and the published summary in `reports/baseline/summary.json`. Keep the original JSON files local. The two source pins are in `lab/targets.yml`. The exercise reports in `reports/raw/fixtures/` are excluded.
 
 A finding enters the review queue only when its report completed and identifies an affected component, location, or endpoint. A missing report means coverage is unknown. A scanner result alone is a candidate, not a validated vulnerability.
 
@@ -39,4 +39,4 @@ For source findings, include file, line, severity, impact, and suggested fix. Fo
 
 ## Current state
 
-Day 3 triage of the selected shortlist is complete. The application baseline reports remain under ignored `reports/raw/baseline/`. The register has 15 cases: 14 validated observations with stated proof limits and one false-positive ZAP SQL injection alert, SL-003. Read `reports/day-3-shortlist.md` for priority and coverage limits. Runtime verification and remediation are subsequent work.
+Day 3 triage of the selected shortlist is complete. The application baseline reports remain under ignored `reports/raw/baseline/`. The register has 15 cases: 14 validated observations with stated proof limits and one false-positive ZAP SQL injection alert, SL-003. All 242 Gitleaks history entries have a disposition in `reports/day-3-gitleaks-triage.csv`; one historical external token needs owner confirmation. Read `reports/day-3-shortlist.md` for priority and coverage limits. Runtime verification and remediation are subsequent work.
