@@ -41,7 +41,7 @@ Baseline reports have been collected for both applications. The application code
 
 The raw reports stay local under `reports/raw/baseline/` and are excluded from Git. Day 3 triage of the selected cases is recorded in [the finding register](reports/findings.csv) and individual case notes under `assessments/`: 14 validated observations with explicit proof limits and one false-positive SQL injection alert. Both ZAP active runs completed and saved reports. They were unauthenticated and excluded the browser-dependent DOM XSS rule.
 
-Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed on local branches in the two application forks. [The remediation record](remediation/day-4.md) links each change and its bounded checks. These cases remain at `Fix implemented` until tests pass against patched application builds.
+Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in the two application forks. [The remediation record](remediation/day-4.md) links each change. [Day 5 verification](remediation/day-5.md) records patched Juice Shop HTTP checks, a pinned baseline comparison, and a real in-memory Chroma session isolation test. The finding register distinguishes verified fix boundaries from remaining full-build and end-to-end coverage gaps.
 
 ## Run the local environment
 

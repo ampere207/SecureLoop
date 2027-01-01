@@ -1,6 +1,6 @@
 # Day 4 — Focused remediation
 
-Four Day 3 findings were selected from priority groups 1 and 2. Changes live on `secureloop/day4-remediation` branches in the two application forks; pinned baseline branches remain unchanged. The fork commits are local and have not been pushed. Case studies: [SL-001](SL-001.md), [SL-002](SL-002.md), [SL-010](SL-010.md), and [SL-011](SL-011.md).
+Four Day 3 findings were selected from priority groups 1 and 2. Changes live on the published `secureloop/day4-remediation` branches in the two application forks; pinned baseline branches remain unchanged. Case studies: [SL-001](SL-001.md), [SL-002](SL-002.md), [SL-010](SL-010.md), and [SL-011](SL-011.md).
 
 | Finding | Fork commit | Change | Current status |
 | --- | --- | --- | --- |
