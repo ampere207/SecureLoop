@@ -46,4 +46,15 @@ The hosted assessment's uploaded `day9-assessment-summary` artifact reports:
 
 These are scanner candidate counts, not validated vulnerability counts. Juice Shop's Trivy filesystem scan returned no resolved vulnerability Results, so its zero does **not** mean no vulnerable dependencies. ZAP observed only the application roots under one explicit GET per target and passive processing. The artifact contains the sanitized summary only; raw reports were not published.
 
+### Juice Shop Trivy follow-up
+
+The fixed fork checkout contains `package.json` files but no dependency lockfile, so the Day 9 filesystem scan had no resolved Node dependency inventory. A local retry scanned the exact image digest from `lab/juice-shop/compose.yml` with `trivy image --scanners vuln` and a freshly downloaded vulnerability database (downloaded 2027-01-02 03:21 UTC; database `UpdatedAt` 2026-12-31 07:08 UTC). The ignored raw report is `reports/raw/day9/juice-shop-image-retry-fresh.json`.
+
+| Image inventory | Packages | Trivy candidates |
+| --- | ---: | ---: |
+| Debian 13.7 OS packages | 14 | 84 |
+| Node packages | 577 | 101 |
+
+This resolves the **image inventory** gap for the pinned runtime image; it does not turn the historical hosted filesystem result into a complete scan. The image is the pinned published Juice Shop image, not a build of the remediated source fork. The 185 records are scanner candidates that require triage and can include multiple vulnerabilities per package.
+
 This Day 9 assessment does not fill Day 7's eight missing baseline comparisons: the scopes differ from the earlier Git history, image, broad source, and expanded runtime scans. Those comparisons remain open until matching evidence is collected.

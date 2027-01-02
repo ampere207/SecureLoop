@@ -2,6 +2,8 @@
 
 **Application security, from first finding to lasting fix.**
 
+**Portfolio snapshot:** Assessed two intentionally vulnerable applications with Semgrep, Gitleaks, Trivy, and ZAP; reviewed 15 selected cases (14 validated observations and one false-positive alert); remediated four findings across two source forks; built three custom Semgrep rules; and deployed fast and manual GitHub Actions security workflows. [See the verified project outcomes](docs/portfolio.md).
+
 SecureLoop is a local security engineering lab built around two intentionally vulnerable applications, [OWASP Juice Shop](https://github.com/juice-shop/juice-shop) and [OWASP crAPI](https://github.com/OWASP/crAPI). The goal is to follow a finding through its full lifecycle: collect evidence, decide whether it matters, fix the cause in source code, verify the behavior, and add a check that helps prevent its return.
 
 ```text
@@ -47,9 +49,11 @@ Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in
 
 [Day 7 reporting](reports/day-7-reporting.md) adds a Python utility that normalizes Semgrep, Gitleaks, Trivy, and ZAP candidates, compares like-for-like runs, and labels missing coverage. Run `make report` to generate the local comparison from the saved lab evidence.
 
-[Day 8 fast CI](reports/day-8-fast-ci.md) checks the reporting utility, a synthetic comparison, and custom Semgrep rule fixtures on pull requests. The workflow is scoped to this repository; application scans are planned for the heavier Day 9 workflow.
+[Day 8 fast CI](reports/day-8-fast-ci.md) checks the reporting utility, a synthetic comparison, and custom Semgrep rule fixtures on pull requests and pushes to `main`.
 
-[Day 9 manual assessment CI](reports/day-9-assessment-ci.md) runs scoped scanners against the two pinned lab forks, checks bounded loopback responses through ZAP, and applies a reviewed baseline gate to the fixed source patterns. Only a sanitized summary is retained as a workflow artifact.
+[Day 9 manual assessment CI](reports/day-9-assessment-ci.md) runs scoped scanners against the two pinned lab forks, checks bounded loopback responses through ZAP, and applies a reviewed baseline gate to the fixed source patterns. Its [hosted assessment](https://github.com/ampere207/SecureLoop/actions/runs/53239848519) and [passing gate demonstration](https://github.com/ampere207/SecureLoop/actions/runs/53239741817) succeeded; a [synthetic new candidate was blocked](https://github.com/ampere207/SecureLoop/actions/runs/53239820220). Only a sanitized summary is retained as a workflow artifact.
+
+[Day 10 portfolio review](reports/day-10-portfolio.md) audits the published claims and provides evidence-backed resume wording.
 
 ## Run the local environment
 

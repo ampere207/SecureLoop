@@ -1,8 +1,8 @@
 # Day 4 — Focused remediation
 
-Four Day 3 findings were selected from priority groups 1 and 2. Changes live on the published `secureloop/day4-remediation` branches in the two application forks; pinned baseline branches remain unchanged. Case studies: [SL-001](SL-001.md), [SL-002](SL-002.md), [SL-010](SL-010.md), and [SL-011](SL-011.md).
+Four Day 3 findings were selected from priority groups 1 and 2. Changes live on the published `secureloop/day4-remediation` branches in the two application forks; pinned baseline branches remain unchanged. Case studies: [SL-001](SL-001.md), [SL-002](SL-002.md), [SL-010](SL-010.md), and [SL-011](SL-011.md). This page records the Day 4 state; [Day 5 verification](day-5.md) records the later results.
 
-| Finding | Fork commit | Change | Current status |
+| Finding | Fork commit | Change | Status at Day 4 close |
 | --- | --- | --- | --- |
 | SL-001, login SQL injection | Juice Shop `8dfeaf9f921a5c72a56669a77cadfa534c8b68c6` | Bind email and password hash in the login query | Fix implemented; verification pending |
 | SL-002, product search SQL injection | Same Juice Shop commit | Bind the search term and escape literal `LIKE` wildcards | Fix implemented; verification pending |
@@ -16,7 +16,7 @@ Four Day 3 findings were selected from priority groups 1 and 2. Changes live on 
 - Three crAPI retriever regression tests passed using synthetic session markers. They check session-scoped results, missing-session denial, and propagation of the session ID into the retriever. Output: ignored `reports/raw/day4/crapi/retriever-unittest.log`.
 - `git diff --check` passed in both forks before commits.
 
-## Verification still required before `Fixed`
+## Verification identified at Day 4 close
 
 The pinned Juice Shop image is the baseline build and does not contain the new fork code. The checkout has no installed Node dependencies or resolved lockfile, so its API and unit suites were not run against the modified app. The changed tests are committed with the source. Day 5 should build from the fork revision, run the focused login, search, and redirect tests, check legitimate user flows, and compare the patched runtime with the baseline. Some upstream challenge tests intentionally expect the old vulnerable behavior and will need review when running broader suites.
 
