@@ -1,0 +1,8 @@
+{
+  "results": [
+    {"check_id": "demo.old", "path": "routes/login.ts", "start": {"line": 10}, "extra": {"severity": "ERROR", "fingerprint": "old"}},
+    {"check_id": "demo.shared", "path": "routes/search.ts", "start": {"line": 20}, "extra": {"severity": "WARNING", "fingerprint": "shared"}}
+  ],
+  "errors": [],
+  "paths": {"scanned": ["routes/login.ts", "routes/search.ts"]}
+}

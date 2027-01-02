@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "reports": [
+    {"target": "synthetic", "scanner": "semgrep", "scope": "ci-fixture", "config": "ci-demo", "status": "complete", "version": "fixture", "path": "semgrep-current-incomplete.json"}
+  ]
+}

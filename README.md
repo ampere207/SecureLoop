@@ -47,6 +47,8 @@ Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in
 
 [Day 7 reporting](reports/day-7-reporting.md) adds a Python utility that normalizes Semgrep, Gitleaks, Trivy, and ZAP candidates, compares like-for-like runs, and labels missing coverage. Run `make report` to generate the local comparison from the saved lab evidence.
 
+[Day 8 fast CI](reports/day-8-fast-ci.md) checks the reporting utility, a synthetic comparison, and custom Semgrep rule fixtures on pull requests. The workflow is scoped to this repository; application scans are planned for the heavier Day 9 workflow.
+
 ## Run the local environment
 
 The workstation uses Kali in WSL2 with native Semgrep, Gitleaks, Trivy, and ZAP. Docker Desktop runs the applications. See [setup](docs/setup.md) for the source checkouts and tool installation.
