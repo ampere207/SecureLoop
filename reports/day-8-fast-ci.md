@@ -20,4 +20,4 @@ python3 -m scripts.check_ci_report \
   --output reports/raw/day8/ci-report-incomplete.md
 ```
 
-That command exited 1 with `coverage_gaps=1`. Generated reports stay under ignored `reports/raw/day8/`. No GitHub-hosted run is claimed until this workflow is published and executed. Day 9 adds the heavier, baseline-aware application assessment workflow; this fast check tests SecureLoop's reporting code and custom rule definitions only.
+That command exited 1 with `coverage_gaps=1`. Generated reports stay under ignored `reports/raw/day8/`. The first [GitHub-hosted push run](https://github.com/ampere207/SecureLoop/actions/runs/53237910534) completed successfully on commit `33f67e0d14d32efed23439a5003c4be8c121974b`; all workflow steps passed. The deliberately incomplete fixture was tested locally, not as a hosted failing run. Day 9 adds the heavier, baseline-aware application assessment workflow; this fast check tests SecureLoop's reporting code and custom rule definitions only.
