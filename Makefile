@@ -39,3 +39,7 @@ zap-demo:
 .PHONY: report-demo
 report-demo:
 	python3 scripts/report-demo.py
+
+.PHONY: report
+report:
+	python3 -m secureloop report --baseline config/reporting/day7-baseline.json --current config/reporting/day7-current.json --register reports/findings.csv --links config/reporting/review-links.csv --output reports/raw/day7/comparison.md

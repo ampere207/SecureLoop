@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reports": [
+    {"target": "juice-shop", "scanner": "semgrep", "scope": "application-code", "config": "day2-code", "status": "complete", "version": "1.190.0", "path": "../../reports/raw/baseline/juice-shop/semgrep-code.json"},
+    {"target": "crapi", "scanner": "semgrep", "scope": "application-code", "config": "day2-code", "status": "complete", "version": "1.190.0", "path": "../../reports/raw/baseline/crapi/semgrep-code.json"},
+    {"target": "juice-shop", "scanner": "gitleaks", "scope": "source-history", "config": "day2-default", "status": "complete", "version": "8.26.0", "path": "../../reports/raw/baseline/juice-shop/gitleaks.json"},
+    {"target": "crapi", "scanner": "gitleaks", "scope": "source-history", "config": "day2-default", "status": "complete", "version": "8.26.0", "path": "../../reports/raw/baseline/crapi/gitleaks.json"},
+    {"target": "juice-shop", "scanner": "trivy", "scope": "pinned-juice-image", "config": "day2-image", "status": "complete", "version": "0.76.2", "path": "../../reports/raw/baseline/juice-shop/trivy-image.json"},
+    {"target": "crapi", "scanner": "trivy", "scope": "pinned-chatbot-image", "config": "day2-image", "status": "complete", "version": "0.76.2", "path": "../../reports/raw/baseline/crapi/trivy-image-crapi-crapi-chatbot.json"},
+    {"target": "juice-shop", "scanner": "zap", "scope": "unauthenticated-passive", "config": "day2-expanded", "status": "complete", "version": "2.17.1", "note": "bounded unauthenticated coverage", "path": "../../reports/raw/baseline/juice-shop/zap-expanded.json"},
+    {"target": "crapi", "scanner": "zap", "scope": "unauthenticated-passive", "config": "day2-expanded", "status": "complete", "version": "2.17.1", "note": "bounded unauthenticated coverage", "path": "../../reports/raw/baseline/crapi/zap-expanded.json"},
+    {"target": "juice-shop", "scanner": "semgrep", "scope": "selected-remediation-files", "config": "day6-custom", "status": "complete", "version": "1.190.0", "path": "../../reports/raw/day7/juice-baseline-custom.json"},
+    {"target": "crapi", "scanner": "semgrep", "scope": "selected-remediation-files", "config": "day6-custom", "status": "complete", "version": "1.190.0", "path": "../../reports/raw/day7/crapi-baseline-custom.json"}
+  ]
+}

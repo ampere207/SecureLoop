@@ -1,0 +1,5 @@
+target,scanner,rule,location,finding_id
+juice-shop,semgrep,config.semgrep.secureloop.secureloop.sequelize-interpolated-sql,routes/login.ts:34,SL-001
+juice-shop,semgrep,config.semgrep.secureloop.secureloop.sequelize-interpolated-sql,routes/search.ts:23,SL-002
+juice-shop,semgrep,config.semgrep.secureloop.secureloop.redirect-allowlist-substring,lib/insecurity.ts:136,SL-010
+crapi,semgrep,config.semgrep.secureloop.secureloop.chroma-retriever-without-session-filter,services/chatbot/src/chatbot/retrieverutils.py:80,SL-011

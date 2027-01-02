@@ -45,6 +45,8 @@ Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in
 
 [Day 6 detection rules](reports/day-6-detection-rules.md) cover the three source patterns behind those fixes. All three rule fixture tests passed; the rules found the four expected baseline locations and no matches in the corresponding fixed files.
 
+[Day 7 reporting](reports/day-7-reporting.md) adds a Python utility that normalizes Semgrep, Gitleaks, Trivy, and ZAP candidates, compares like-for-like runs, and labels missing coverage. Run `make report` to generate the local comparison from the saved lab evidence.
+
 ## Run the local environment
 
 The workstation uses Kali in WSL2 with native Semgrep, Gitleaks, Trivy, and ZAP. Docker Desktop runs the applications. See [setup](docs/setup.md) for the source checkouts and tool installation.

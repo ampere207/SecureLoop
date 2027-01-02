@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "reports": [
+    {"target": "juice-shop", "scanner": "semgrep", "scope": "selected-remediation-files", "config": "day6-custom", "status": "complete", "version": "1.190.0", "path": "../../reports/raw/day6/fixed-juice-scan.json"},
+    {"target": "crapi", "scanner": "semgrep", "scope": "selected-remediation-files", "config": "day6-custom", "status": "complete", "version": "1.190.0", "path": "../../reports/raw/day6/fixed-crapi-scan.json"}
+  ]
+}
