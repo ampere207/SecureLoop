@@ -1,87 +1,73 @@
 # SecureLoop
 
-**Application security, from first finding to lasting fix.**
+**An end-to-end application security assessment, remediation, and continuous verification lab.**
 
-**Portfolio snapshot:** Assessed two intentionally vulnerable applications with Semgrep, Gitleaks, Trivy, and ZAP; reviewed 15 selected cases (14 validated observations and one false-positive alert); remediated four findings across two source forks; built three custom Semgrep rules; and deployed fast and manual GitHub Actions security workflows. [See the verified project outcomes](docs/portfolio.md).
+SecureLoop applies a product security workflow to two intentionally vulnerable applications: [OWASP Juice Shop](https://github.com/juice-shop/juice-shop), a web application, and [OWASP crAPI](https://github.com/OWASP/crAPI), a microservice and API application. It connects source review and security testing to finding triage, code-level fixes, regression evidence, custom detection rules, and CI/CD security checks.
 
-SecureLoop is a local security engineering lab built around two intentionally vulnerable applications, [OWASP Juice Shop](https://github.com/juice-shop/juice-shop) and [OWASP crAPI](https://github.com/OWASP/crAPI). The goal is to follow a finding through its full lifecycle: collect evidence, decide whether it matters, fix the cause in source code, verify the behavior, and add a check that helps prevent its return.
+| Measured outcome | Result |
+| --- | --- |
+| Applications assessed | **2** — Juice Shop and crAPI |
+| Assessment tools | **4** — Semgrep, OWASP ZAP, Trivy, and Gitleaks |
+| Selected cases reviewed | **15** — 14 validated observations and 1 false-positive alert |
+| Findings remediated | **4** across the two application forks |
+| Custom detection rules | **3** Semgrep rules, each with positive and negative tests |
+| CI/CD workflows | Fast checks on pull requests and pushes; manual application assessment with a reviewed baseline gate |
+
+## The security pipeline
 
 ```text
-Pinned source and images
-          ↓
-SAST · secrets · dependencies · containers · DAST
-          ↓
-Validate → prioritize → remediate → regression test
-          ↓
-Baseline comparison → CI security gates
+Pinned application source + local Docker environments
+                         ↓
+SAST · DAST · dependency and image scanning · secrets detection
+                         ↓
+Evidence review → triage → severity and root-cause analysis
+                         ↓
+Source remediation → regression tests → before/after verification
+                         ↓
+Custom detection → normalized reporting → GitHub Actions gates
 ```
 
-## The lab
+### 1. Assess and triage
 
-| Target | Role | Local entry point |
+The assessment combines **Semgrep** source analysis, **Gitleaks** repository and history checks, **Trivy** dependency and container image inventories, and **OWASP ZAP** runtime testing. Source review connects scanner candidates to the affected code paths. The [finding register](reports/findings.csv) records classification, severity rationale, root cause, impact, status, and verification evidence; [case notes](assessments/) retain the reviewed details. One high-rated ZAP SQL injection alert was closed as a [false positive](assessments/crapi/findings/SL-003.md) after tracing the OTP code path.
+
+The [assessment coverage](reports/coverage-analysis.md) and [baseline summary](reports/baseline/summary.json) provide the underlying scan record. Scanner candidate totals are kept separate from validated findings.
+
+### 2. Remediate and verify
+
+Changes were implemented in the [Juice Shop fork](https://github.com/ampere207/juice-shop) and [crAPI fork](https://github.com/ampere207/crAPI), with the assessment and evidence kept in this repository.
+
+| Finding | Security change | Verification |
 | --- | --- | --- |
-| **Juice Shop** | Primary web application for source review, remediation, and regression tests | `http://127.0.0.1:3000` |
-| **crAPI** | API and microservice target for focused authorization and service security work | `http://127.0.0.1:8888` |
+| [SL-001](remediation/SL-001.md) · login SQL injection | Parameterized the authentication query | Rebuilt Juice Shop image: valid login succeeded; SQL-shaped email was rejected; 2FA transition preserved |
+| [SL-002](remediation/SL-002.md) · product search SQL injection | Bound the search term and treated `LIKE` wildcards literally | Rebuilt image: ordinary search worked; SQL-shaped input remained data |
+| [SL-010](remediation/SL-010.md) · open redirect | Validated parsed destination origin and path | Baseline redirected to an untrusted host; patched route rejected it while allowing the approved destination |
+| [SL-011](remediation/SL-011.md) · cross-session retrieval | Required a session ID and filtered Chroma retrieval by session metadata | Four chatbot tests passed, including a real in-memory Chroma two-session isolation check |
 
-Both applications run in separate Docker Compose projects on the local Docker Desktop engine. Their upstream source revisions and runtime image digests are pinned in [target definitions](lab/targets.yml) and Compose files. Application changes belong in the [Juice Shop fork](https://github.com/ampere207/juice-shop) and [crAPI fork](https://github.com/ampere207/crAPI), with this repository holding the assessment method, shared tooling, findings, and evidence links.
+The [verification record](remediation/day-5.md) links the focused tests and before/after evidence. Each fix is tied to a reviewed finding and a checked behavior.
 
-## Security workflow
+### 3. Detect and prevent regression
 
-| Stage | What it produces |
-| --- | --- |
-| **Assess** | Semgrep source findings, Gitleaks history findings, Trivy dependency and image reports, and ZAP runtime observations |
-| **Validate and prioritize** | Reviewed findings with evidence, affected component, severity rationale, root cause, and a clear status |
-| **Remediate** | Focused changes in the application forks, linked to the finding they address |
-| **Verify** | Security regression tests, functional checks, and before-and-after evidence |
-| **Prevent** | Custom Semgrep rules, report comparison, and security checks in GitHub Actions |
+Three [custom Semgrep rules](config/semgrep/secureloop/) encode patterns encountered in the remediations: interpolated Sequelize SQL, substring-based redirect allowlisting, and a Chroma retriever without a session filter. Their positive and negative fixtures passed **3/3** rule tests. The rules found **four expected locations** in pinned baseline files and **zero** in the corresponding fixed files ([rule results](reports/day-6-detection-rules.md)).
 
-The desired outcome is a small, reproducible set of **verified security improvements**. Scanner alerts are candidates for review. Counts of alerts are not counts of confirmed vulnerabilities.
+The Python [`secureloop` reporting utility](secureloop/) normalizes Semgrep, Gitleaks, Trivy, and ZAP output and compares findings within matching scan scopes ([reporting guide](reports/day-7-reporting.md)).
 
-## Current assessment evidence
+**CI/CD integration:** [Fast GitHub Actions checks](.github/workflows/fast-security.yml) run on pull requests and pushes to `main`, testing the reporting code, comparison behavior, and custom Semgrep rules. A separate [manual assessment workflow](.github/workflows/manual-assessment.yml) checks the pinned application forks with Semgrep, Gitleaks, Trivy, and bounded ZAP requests against runner-local targets. It publishes a sanitized summary and fails when required scan evidence is unusable or a new custom-rule candidate breaks the reviewed baseline. Together, these workflows put repeatable security checks and a regression gate into the development process.
 
-Baseline reports have been collected for both applications. The application code Semgrep runs completed with zero scanner errors. Git history, dependency or runtime image, and expanded passive ZAP reports are also available. The [coverage analysis](reports/coverage-analysis.md) states what each run reached and where coverage is limited. The [baseline summary](reports/baseline/summary.json) provides machine-readable counts and status.
+The [hosted assessment passed](https://github.com/ampere207/SecureLoop/actions/runs/53239848519). Separate runs demonstrated a [passing baseline](https://github.com/ampere207/SecureLoop/actions/runs/53239741817) and a [blocked synthetic new candidate](https://github.com/ampere207/SecureLoop/actions/runs/53239820220). The [CI evidence](reports/day-9-assessment-ci.md) records the exact workflow scope and results.
 
-The raw reports stay local under `reports/raw/baseline/` and are excluded from Git. Day 3 triage of the selected cases is recorded in [the finding register](reports/findings.csv) and individual case notes under `assessments/`: 14 validated observations with explicit proof limits and one false-positive SQL injection alert. Both ZAP active runs completed and saved reports. They were unauthenticated and excluded the browser-dependent DOM XSS rule.
+## Reproduce the lab
 
-Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in the two application forks. [The remediation record](remediation/day-4.md) links each change. [Day 5 verification](remediation/day-5.md) records patched Juice Shop HTTP checks, a pinned baseline comparison, and a real in-memory Chroma session isolation test. The finding register distinguishes verified fix boundaries from remaining full-build and end-to-end coverage gaps.
-
-[Day 6 detection rules](reports/day-6-detection-rules.md) cover the three source patterns behind those fixes. All three rule fixture tests passed; the rules found the four expected baseline locations and no matches in the corresponding fixed files.
-
-[Day 7 reporting](reports/day-7-reporting.md) adds a Python utility that normalizes Semgrep, Gitleaks, Trivy, and ZAP candidates, compares like-for-like runs, and labels missing coverage. Run `make report` to generate the local comparison from the saved lab evidence.
-
-[Day 8 fast CI](reports/day-8-fast-ci.md) checks the reporting utility, a synthetic comparison, and custom Semgrep rule fixtures on pull requests and pushes to `main`.
-
-[Day 9 manual assessment CI](reports/day-9-assessment-ci.md) runs scoped scanners against the two pinned lab forks, checks bounded loopback responses through ZAP, and applies a reviewed baseline gate to the fixed source patterns. Its [hosted assessment](https://github.com/ampere207/SecureLoop/actions/runs/53239848519) and [passing gate demonstration](https://github.com/ampere207/SecureLoop/actions/runs/53239741817) succeeded; a [synthetic new candidate was blocked](https://github.com/ampere207/SecureLoop/actions/runs/53239820220). Only a sanitized summary is retained as a workflow artifact.
-
-[Day 10 portfolio review](reports/day-10-portfolio.md) audits the published claims and provides evidence-backed resume wording.
-
-## Run the local environment
-
-The workstation uses Kali in WSL2 with native Semgrep, Gitleaks, Trivy, and ZAP. Docker Desktop runs the applications. See [setup](docs/setup.md) for the source checkouts and tool installation.
+The targets run in separate Docker Compose projects on loopback. Source revisions and runtime images are pinned in [target definitions](lab/targets.yml) and the Compose files. Use synthetic accounts and data. The [setup guide](docs/setup.md) covers the local checkouts and scanner prerequisites.
 
 ```bash
-make check-sources  # verify both pinned source checkouts
-make check-tools    # exercise the four native scanners on safe fixtures
-make setup          # validate Docker and Compose configuration
-make juice-shop     # start Juice Shop on localhost:3000
-make shutdown       # stop lab containers, keeping database volumes
-make crapi          # start crAPI on localhost:8888
+make check-sources
+make check-tools
+make setup
+make juice-shop     # http://127.0.0.1:3000
+make shutdown
+make crapi          # http://127.0.0.1:8888
 make shutdown
 ```
 
-Run one application at a time on a memory-constrained workstation. Use synthetic accounts and keep the lab on localhost.
-
-## Explore the repository
-
-| Path | Purpose |
-| --- | --- |
-| [`lab/`](lab/) | Pinned targets and Compose configuration |
-| [`config/`](config/) | Scanner rules and configuration |
-| [`reports/`](reports/) | Baseline metadata, coverage analysis, and reviewed summaries |
-| [`assessments/`](assessments/) | Application assessments and finding case notes |
-| [`remediation/`](remediation/) | Before-and-after remediation records |
-| [`scripts/`](scripts/) | Reusable checks and report processing |
-| [`policies/`](policies/) | Baseline-aware security gate policy |
-| [`.github/workflows/`](.github/workflows/) | Continuous security workflows |
-
-For the assessment boundaries and runtime design, read [scope](docs/scope.md) and [architecture](docs/architecture.md). The [evidence guide](reports/README.md) explains how raw scanner output and reviewed material are handled.
+For implementation detail, see the [architecture](docs/architecture.md), [scope](docs/scope.md), [evidence guide](reports/README.md), and [verified project outcomes](docs/portfolio.md). Original scanner output stays local; the repository publishes reviewed findings, reproducible rules, code changes, and verification records.
