@@ -1,0 +1,1 @@
+{"results": [{"check_id": "secureloop.sequelize-interpolated-sql", "path": "routes/login.ts", "start": {"line": 34}, "extra": {"severity": "ERROR", "fingerprint": "synthetic-regression"}}], "errors": [], "paths": {"scanned": ["routes/login.ts", "routes/search.ts", "lib/insecurity.ts"]}}

@@ -49,6 +49,8 @@ Day 4 source remediations for SL-001, SL-002, SL-010 and SL-011 are committed in
 
 [Day 8 fast CI](reports/day-8-fast-ci.md) checks the reporting utility, a synthetic comparison, and custom Semgrep rule fixtures on pull requests. The workflow is scoped to this repository; application scans are planned for the heavier Day 9 workflow.
 
+[Day 9 manual assessment CI](reports/day-9-assessment-ci.md) runs scoped scanners against the two pinned lab forks, checks bounded loopback responses through ZAP, and applies a reviewed baseline gate to the fixed source patterns. Only a sanitized summary is retained as a workflow artifact.
+
 ## Run the local environment
 
 The workstation uses Kali in WSL2 with native Semgrep, Gitleaks, Trivy, and ZAP. Docker Desktop runs the applications. See [setup](docs/setup.md) for the source checkouts and tool installation.

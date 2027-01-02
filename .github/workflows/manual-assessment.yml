@@ -1,0 +1,154 @@
+name: Manual lab assessment
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run the local lab assessment or a synthetic gate demonstration'
+        required: true
+        type: choice
+        options:
+          - assessment
+          - gate-pass
+          - gate-block
+        default: assessment
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-assessment-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate-demonstration:
+    if: inputs.mode != 'assessment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.13'
+      - name: Passing reviewed baseline example
+        if: inputs.mode == 'gate-pass'
+        run: python -m secureloop.gate --policy config/ci/day9-policy.json --manifest tests/fixtures/day9/pass-manifest.json
+      - name: Blocked synthetic new candidate example
+        if: inputs.mode == 'gate-block'
+        run: python -m secureloop.gate --policy config/ci/day9-policy.json --manifest tests/fixtures/day9/block-manifest.json
+
+  assessment:
+    if: inputs.mode == 'assessment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Check out SecureLoop
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Check out pinned lab forks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/day9" "$RUNNER_TEMP/targets"
+          chmod 777 "$RUNNER_TEMP/day9"
+          git clone --depth 1 --single-branch --branch secureloop/day4-remediation https://github.com/ampere207/juice-shop.git "$RUNNER_TEMP/targets/juice-shop"
+          git clone --depth 1 --single-branch --branch secureloop/day5-verification https://github.com/ampere207/crAPI.git "$RUNNER_TEMP/targets/crAPI"
+          test "$(git -C "$RUNNER_TEMP/targets/juice-shop" rev-parse HEAD)" = '8dfeaf9f921a5c72a56669a77cadfa534c8b68c6'
+          test "$(git -C "$RUNNER_TEMP/targets/crAPI" rev-parse HEAD)" = '12bb338f43de43257d51d3186dbefa5e49c22826'
+
+      - name: Install pinned Semgrep
+        run: python -m pip install semgrep==1.190.0
+
+      - name: Scan selected fixed source files
+        env:
+          SEMGREP_SEND_METRICS: 'off'
+        shell: bash
+        run: |
+          set -euo pipefail
+          semgrep scan --config config/semgrep/secureloop --json --output "$RUNNER_TEMP/day9/juice-shop-semgrep.json" \
+            "$RUNNER_TEMP/targets/juice-shop/routes/login.ts" \
+            "$RUNNER_TEMP/targets/juice-shop/routes/search.ts" \
+            "$RUNNER_TEMP/targets/juice-shop/lib/insecurity.ts"
+          semgrep scan --config config/semgrep/secureloop --json --output "$RUNNER_TEMP/day9/crapi-semgrep.json" \
+            "$RUNNER_TEMP/targets/crAPI/services/chatbot/src/chatbot/retrieverutils.py"
+
+      - name: Scan fork directories for potential secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$RUNNER_TEMP/targets:/targets:ro" -v "$RUNNER_TEMP/day9:/out:rw" \
+            ghcr.io/gitleaks/gitleaks@sha256:a6d5fa4bde3316d4ea9b969ebd3bd36a6529a31efdc5248f5779e6471196b85f dir --no-banner --redact --exit-code 0 \
+            --report-format json --report-path /out/juice-shop-gitleaks.json /targets/juice-shop
+          docker run --rm -v "$RUNNER_TEMP/targets:/targets:ro" -v "$RUNNER_TEMP/day9:/out:rw" \
+            ghcr.io/gitleaks/gitleaks@sha256:a6d5fa4bde3316d4ea9b969ebd3bd36a6529a31efdc5248f5779e6471196b85f dir --no-banner --redact --exit-code 0 \
+            --report-format json --report-path /out/crapi-gitleaks.json /targets/crAPI
+
+      - name: Inventory fork filesystem vulnerabilities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/day9/trivy-cache"
+          docker run --rm -v "$RUNNER_TEMP/targets:/targets:ro" -v "$RUNNER_TEMP/day9:/out:rw" \
+            -v "$RUNNER_TEMP/day9/trivy-cache:/root/.cache:rw" aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \
+            fs --scanners vuln --format json --output /out/juice-shop-trivy.json /targets/juice-shop
+          docker run --rm -v "$RUNNER_TEMP/targets:/targets:ro" -v "$RUNNER_TEMP/day9:/out:rw" \
+            -v "$RUNNER_TEMP/day9/trivy-cache:/root/.cache:rw" aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \
+            fs --scanners vuln --format json --output /out/crapi-trivy.json /targets/crAPI
+
+      - name: Run bounded passive ZAP checks on runner loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker compose -p secureloop-day9-juice -f lab/juice-shop/compose.yml down >/dev/null 2>&1 || true; docker compose -p secureloop-day9-crapi -f "$RUNNER_TEMP/targets/crAPI/deploy/docker/docker-compose.yml" -f lab/crapi/compose.override.yml down >/dev/null 2>&1 || true' EXIT
+          docker compose -p secureloop-day9-juice -f lab/juice-shop/compose.yml up -d --no-build
+          for attempt in {1..60}; do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:3000/; then break; fi
+            sleep 5
+          done
+          curl --silent --fail --output /dev/null http://127.0.0.1:3000/
+          python -m scripts.day9_evidence plan --root "$RUNNER_TEMP/day9" --target juice-shop
+          timeout 240 docker run --rm --network host -v "$RUNNER_TEMP/day9:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy@sha256:fe2488fefce791fb4cb8588a19b0a3b055f50c66fb6fb729e0f91e3a2c9d88d8 zap.sh -cmd -autorun /zap/wrk/juice-shop-zap-plan.yaml
+          docker compose -p secureloop-day9-juice -f lab/juice-shop/compose.yml down
+
+          docker compose -p secureloop-day9-crapi \
+            -f "$RUNNER_TEMP/targets/crAPI/deploy/docker/docker-compose.yml" \
+            -f lab/crapi/compose.override.yml up -d --no-build
+          for attempt in {1..90}; do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:8888/; then break; fi
+            sleep 5
+          done
+          curl --silent --fail --output /dev/null http://127.0.0.1:8888/
+          python -m scripts.day9_evidence plan --root "$RUNNER_TEMP/day9" --target crapi
+          timeout 240 docker run --rm --network host -v "$RUNNER_TEMP/day9:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy@sha256:fe2488fefce791fb4cb8588a19b0a3b055f50c66fb6fb729e0f91e3a2c9d88d8 zap.sh -cmd -autorun /zap/wrk/crapi-zap-plan.yaml
+
+      - name: Create sanitized assessment summary
+        if: always()
+        shell: bash
+        run: |
+          python -m scripts.day9_evidence summarize --root "$RUNNER_TEMP/day9"
+          cat "$RUNNER_TEMP/day9/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Apply reviewed baseline gate
+        run: |
+          python -m scripts.day9_evidence validate --root "$RUNNER_TEMP/day9"
+          python -m secureloop.gate --policy config/ci/day9-policy.json --manifest "$RUNNER_TEMP/day9/manifest.json"
+
+      - name: Save sanitized summary only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: day9-assessment-summary
+          path: ${{ runner.temp }}/day9/summary.md
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "baseline": "Reviewed fixed-source state after Day 5, using Day 6 custom rules",
+  "required": [
+    {
+      "target": "juice-shop",
+      "scanner": "semgrep",
+      "scope": "selected-remediation-files",
+      "config": "day6-custom",
+      "expected_files": ["routes/login.ts", "routes/search.ts", "lib/insecurity.ts"],
+      "accepted_keys": []
+    },
+    {
+      "target": "crapi",
+      "scanner": "semgrep",
+      "scope": "selected-remediation-files",
+      "config": "day6-custom",
+      "expected_files": ["services/chatbot/src/chatbot/retrieverutils.py"],
+      "accepted_keys": []
+    }
+  ]
+}
