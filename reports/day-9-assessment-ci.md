@@ -25,4 +25,25 @@ python3 -m secureloop.gate --policy config/ci/day9-policy.json --manifest tests/
 python3 -m secureloop.gate --policy config/ci/day9-policy.json --manifest tests/fixtures/day9/block-manifest.json
 ```
 
-The last command is expected to exit 1. The real fixed-source Semgrep scans also passed the gate locally with all four expected files scanned and zero custom-rule matches. The full hosted workflow results and exact coverage status will be linked here after execution.
+The last command is expected to exit 1. The real fixed-source Semgrep scans also passed the gate locally with all four expected files scanned and zero custom-rule matches.
+
+## Hosted verification
+
+All three dispatch modes ran against commit `638c9cbe07ba3073dd1c480a9c4bb2a45169ec0a`:
+
+| Mode | Result | Evidence |
+| --- | --- | --- |
+| `assessment` | Success; both targets started, scanners ran, summary uploaded, gate passed | [Hosted assessment run](https://github.com/ampere207/SecureLoop/actions/runs/53239848519) |
+| `gate-pass` | Success with reviewed synthetic baseline | [Passing gate demonstration](https://github.com/ampere207/SecureLoop/actions/runs/53239741817) |
+| `gate-block` | Expected failure: new `secureloop.sequelize-interpolated-sql` candidate at `routes/login.ts:34` | [Blocking gate demonstration](https://github.com/ampere207/SecureLoop/actions/runs/53239820220) |
+
+The hosted assessment's uploaded `day9-assessment-summary` artifact reports:
+
+| Target | Semgrep | Gitleaks | Trivy | ZAP |
+| --- | ---: | ---: | ---: | ---: |
+| Juice Shop | 0, complete | 74, complete | 0, **limited** | 3, complete |
+| crAPI | 0, complete | 11, complete | 400, complete | 5, complete |
+
+These are scanner candidate counts, not validated vulnerability counts. Juice Shop's Trivy filesystem scan returned no resolved vulnerability Results, so its zero does **not** mean no vulnerable dependencies. ZAP observed only the application roots under one explicit GET per target and passive processing. The artifact contains the sanitized summary only; raw reports were not published.
+
+This Day 9 assessment does not fill Day 7's eight missing baseline comparisons: the scopes differ from the earlier Git history, image, broad source, and expanded runtime scans. Those comparisons remain open until matching evidence is collected.
